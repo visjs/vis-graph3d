@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-04T01:04:40.131Z
+ * @date    2026-12-04T23:08:20.190Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -6309,90 +6309,6 @@ function requireDefineProperties () {
 var definePropertiesExports = requireDefineProperties();
 var _Object$defineProperties = /*@__PURE__*/getDefaultExportFromCjs(definePropertiesExports);
 
-var es_array_isArray = {};
-
-var hasRequiredEs_array_isArray;
-
-function requireEs_array_isArray () {
-	if (hasRequiredEs_array_isArray) return es_array_isArray;
-	hasRequiredEs_array_isArray = 1;
-	var $ = /*@__PURE__*/ require_export();
-	var isArray = /*@__PURE__*/ requireIsArray$6();
-
-	// `Array.isArray` method
-	// https://tc39.es/ecma262/#sec-array.isarray
-	$({ target: 'Array', stat: true }, {
-	  isArray: isArray
-	});
-	return es_array_isArray;
-}
-
-var isArray$5;
-var hasRequiredIsArray$5;
-
-function requireIsArray$5 () {
-	if (hasRequiredIsArray$5) return isArray$5;
-	hasRequiredIsArray$5 = 1;
-	requireEs_array_isArray();
-	var path = /*@__PURE__*/ requirePath();
-
-	isArray$5 = path.Array.isArray;
-	return isArray$5;
-}
-
-var isArray$4;
-var hasRequiredIsArray$4;
-
-function requireIsArray$4 () {
-	if (hasRequiredIsArray$4) return isArray$4;
-	hasRequiredIsArray$4 = 1;
-	var parent = /*@__PURE__*/ requireIsArray$5();
-
-	isArray$4 = parent;
-	return isArray$4;
-}
-
-var isArray$3;
-var hasRequiredIsArray$3;
-
-function requireIsArray$3 () {
-	if (hasRequiredIsArray$3) return isArray$3;
-	hasRequiredIsArray$3 = 1;
-	var parent = /*@__PURE__*/ requireIsArray$4();
-
-	isArray$3 = parent;
-	return isArray$3;
-}
-
-var isArray$2;
-var hasRequiredIsArray$2;
-
-function requireIsArray$2 () {
-	if (hasRequiredIsArray$2) return isArray$2;
-	hasRequiredIsArray$2 = 1;
-	var parent = /*@__PURE__*/ requireIsArray$3();
-
-	isArray$2 = parent;
-	return isArray$2;
-}
-
-var isArray$1;
-var hasRequiredIsArray$1;
-
-function requireIsArray$1 () {
-	if (hasRequiredIsArray$1) return isArray$1;
-	hasRequiredIsArray$1 = 1;
-	isArray$1 = /*@__PURE__*/ requireIsArray$2();
-	return isArray$1;
-}
-
-var isArrayExports$1 = /*@__PURE__*/ requireIsArray$1();
-var _Array$isArray$1 = /*@__PURE__*/getDefaultExportFromCjs(isArrayExports$1);
-
-function _arrayWithHoles(r) {
-  if (_Array$isArray$1(r)) return r;
-}
-
 var es_array_concat = {};
 
 var doesNotExceedSafeInteger;
@@ -7886,6 +7802,86 @@ function requireGetIteratorMethod () {
 var getIteratorMethodExports = /*@__PURE__*/ requireGetIteratorMethod();
 var _getIteratorMethod = /*@__PURE__*/getDefaultExportFromCjs(getIteratorMethodExports);
 
+var es_array_isArray = {};
+
+var hasRequiredEs_array_isArray;
+
+function requireEs_array_isArray () {
+	if (hasRequiredEs_array_isArray) return es_array_isArray;
+	hasRequiredEs_array_isArray = 1;
+	var $ = /*@__PURE__*/ require_export();
+	var isArray = /*@__PURE__*/ requireIsArray$6();
+
+	// `Array.isArray` method
+	// https://tc39.es/ecma262/#sec-array.isarray
+	$({ target: 'Array', stat: true }, {
+	  isArray: isArray
+	});
+	return es_array_isArray;
+}
+
+var isArray$5;
+var hasRequiredIsArray$5;
+
+function requireIsArray$5 () {
+	if (hasRequiredIsArray$5) return isArray$5;
+	hasRequiredIsArray$5 = 1;
+	requireEs_array_isArray();
+	var path = /*@__PURE__*/ requirePath();
+
+	isArray$5 = path.Array.isArray;
+	return isArray$5;
+}
+
+var isArray$4;
+var hasRequiredIsArray$4;
+
+function requireIsArray$4 () {
+	if (hasRequiredIsArray$4) return isArray$4;
+	hasRequiredIsArray$4 = 1;
+	var parent = /*@__PURE__*/ requireIsArray$5();
+
+	isArray$4 = parent;
+	return isArray$4;
+}
+
+var isArray$3;
+var hasRequiredIsArray$3;
+
+function requireIsArray$3 () {
+	if (hasRequiredIsArray$3) return isArray$3;
+	hasRequiredIsArray$3 = 1;
+	var parent = /*@__PURE__*/ requireIsArray$4();
+
+	isArray$3 = parent;
+	return isArray$3;
+}
+
+var isArray$2;
+var hasRequiredIsArray$2;
+
+function requireIsArray$2 () {
+	if (hasRequiredIsArray$2) return isArray$2;
+	hasRequiredIsArray$2 = 1;
+	var parent = /*@__PURE__*/ requireIsArray$3();
+
+	isArray$2 = parent;
+	return isArray$2;
+}
+
+var isArray$1;
+var hasRequiredIsArray$1;
+
+function requireIsArray$1 () {
+	if (hasRequiredIsArray$1) return isArray$1;
+	hasRequiredIsArray$1 = 1;
+	isArray$1 = /*@__PURE__*/ requireIsArray$2();
+	return isArray$1;
+}
+
+var isArrayExports$1 = /*@__PURE__*/ requireIsArray$1();
+var _Array$isArray$1 = /*@__PURE__*/getDefaultExportFromCjs(isArrayExports$1);
+
 var es_array_push = {};
 
 var hasRequiredEs_array_push;
@@ -8037,31 +8033,32 @@ function requirePush () {
 var pushExports = /*@__PURE__*/ requirePush();
 var _pushInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(pushExports);
 
-function _iterableToArrayLimit(r, l) {
-  var t = null == r ? null : "undefined" != typeof _Symbol$1 && _getIteratorMethod(r) || r["@@iterator"];
-  if (null != t) {
-    var e,
+function _iterableToArrayLimit(r, t) {
+  var e = null == r ? null : "undefined" != typeof _Symbol$1 && _getIteratorMethod(r) || r["@@iterator"];
+  if (_Array$isArray$1(r) && (null == e || e === ("undefined" != typeof _Symbol$1 && _getIteratorMethod([])) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    var l,
       n,
       i,
-      u,
-      a = [],
-      f = true,
-      o = false;
+      a,
+      u = [],
+      o = true,
+      f = false;
     try {
-      if (i = (t = t.call(r)).next, 0 === l) {
-        if (Object(t) !== t) return;
-        f = !1;
-      } else for (; !(f = (e = i.call(t)).done) && (_pushInstanceProperty(a).call(a, e.value), a.length !== l); f = !0);
+      if (i = (e = e.call(r)).next, 0 === t) {
+        if (Object(e) !== e) return;
+        o = !1;
+      } else for (; !(o = (l = i.call(e)).done) && (_pushInstanceProperty(u).call(u, l.value), u.length !== t); o = !0);
     } catch (r) {
-      o = true, n = r;
+      f = true, n = r;
     } finally {
       try {
-        if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+        if (!o && null != e["return"] && (a = e["return"](), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return u;
   }
 }
 
@@ -8542,7 +8539,7 @@ function _nonIterableRest() {
 }
 
 function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
 }
 
 var defineProperty$5 = {exports: {}};
