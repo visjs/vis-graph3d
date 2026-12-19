@@ -35,7 +35,6 @@ globalThis.csv2array = function csv2array(data, delimeter) {
   let i = 0;
   let c = data.charAt(i);
   let row = 0;
-  let col = 0;
   const array = [];
 
   while (c != eof) {
@@ -102,10 +101,8 @@ globalThis.csv2array = function csv2array(data, delimeter) {
     // go to the next row or column
     if (c == delimeter) {
       // to the next column
-      col++;
     } else if (c == newline) {
       // to the next row
-      col = 0;
       row++;
     } else if (c != eof) {
       // unexpected character
