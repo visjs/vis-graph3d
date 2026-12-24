@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-24T01:50:33.359Z
+ * @date    2026-12-24T09:40:54.603Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -5854,32 +5854,32 @@ function requirePush () {
 var pushExports = /*@__PURE__*/ requirePush();
 var _pushInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(pushExports);
 
-function _iterableToArrayLimit(r, t) {
-  var e = null == r ? null : "undefined" != typeof _Symbol$1 && _getIteratorMethod(r) || r["@@iterator"];
-  if (_Array$isArray$1(r) && (null == e || e === ("undefined" != typeof _Symbol$1 && _getIteratorMethod([])) || e === []["@@iterator"])) return r;
-  if (null != e) {
-    var l,
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof _Symbol$1 && _getIteratorMethod(r) || r["@@iterator"];
+  if (_Array$isArray$1(r) && (null == t || t === ("undefined" != typeof _Symbol$1 && _getIteratorMethod([])) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e,
       n,
       i,
       a,
-      u = [],
-      o = true,
+      o = [],
+      u = true,
       f = false;
     try {
-      if (i = (e = e.call(r)).next, 0 === t) {
-        if (Object(e) !== e) return;
-        o = !1;
-      } else for (; !(o = (l = i.call(e)).done) && (_pushInstanceProperty(u).call(u, l.value), u.length !== t); o = !0);
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = !1;
+      } else for (; !(u = (e = i.call(t)).done) && (_pushInstanceProperty(o).call(o, e.value), o.length !== l); u = !0);
     } catch (r) {
       f = true, n = r;
     } finally {
       try {
-        if (!o && null != e["return"] && (a = e["return"](), Object(a) !== a)) return;
+        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
       } finally {
         if (f) throw n;
       }
     }
-    return u;
+    return o;
   }
 }
 
