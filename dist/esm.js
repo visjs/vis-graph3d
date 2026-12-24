@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-24T09:41:21.115Z
+ * @date    2026-12-24T23:29:58.967Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -14781,7 +14781,7 @@ function selectiveDeepExtend(props, a, b) {
     const prop = props[p];
     if (Object.prototype.hasOwnProperty.call(b, prop)) {
       if (b[prop] && b[prop].constructor === Object) {
-        if (a[prop] === undefined) {
+        if (a[prop] === undefined || a[prop] === null) {
           a[prop] = {};
         }
         if (a[prop].constructor === Object) {
@@ -14827,7 +14827,7 @@ function selectiveNotDeepExtend(propsToExclude, a, b) {
       continue;
     } // In exclusion list, skip
     if (b[prop] && b[prop].constructor === Object) {
-      if (a[prop] === undefined) {
+      if (a[prop] === undefined || a[prop] === null) {
         a[prop] = {};
       }
       if (a[prop].constructor === Object) {
