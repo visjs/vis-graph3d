@@ -14,7 +14,7 @@ npm-debug.log
 .*.sw[op]
 .commits.tmp
 gen/
-.nyc_output/
+/.vitest/
 
 # generated files
 /coverage/

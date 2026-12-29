@@ -1,0 +1,288 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`package > exported files 1`] = `
+Object {
+  "files": Object {
+    "HISTORY.md": Object {
+      "empty": false,
+    },
+    "README.md": Object {
+      "empty": false,
+    },
+    "declarations/entry-esnext.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/entry-peer.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/entry-standalone.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/index.d.ts": Object {
+      "empty": false,
+    },
+    "dist/esm.js": Object {
+      "empty": false,
+    },
+    "dist/esm.js.map": Object {
+      "empty": false,
+    },
+    "dist/esm.mjs": Object {
+      "empty": false,
+    },
+    "dist/esm.mjs.map": Object {
+      "empty": false,
+    },
+    "dist/vis-graph3d.min.cjs": Object {
+      "empty": false,
+    },
+    "dist/vis-graph3d.min.cjs.map": Object {
+      "empty": false,
+    },
+    "dist/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "dist/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/index.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.min.mjs": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.min.mjs.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.mjs": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-graph3d.mjs.map": Object {
+      "empty": false,
+    },
+    "esnext/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/index.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/index.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.cjs": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.cjs.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.min.cjs": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.min.cjs.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "package.json": Object {
+      "empty": false,
+    },
+    "peer/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/index.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.min.mjs": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.min.mjs.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.mjs": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-graph3d.mjs.map": Object {
+      "empty": false,
+    },
+    "peer/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/index.js": Object {
+      "empty": false,
+    },
+    "peer/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/index.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.cjs": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.cjs.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.min.cjs": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.min.cjs.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/index.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.min.mjs": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.min.mjs.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.mjs": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-graph3d.mjs.map": Object {
+      "empty": false,
+    },
+    "standalone/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/index.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/index.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.cjs": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.cjs.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.js.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.min.cjs": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.min.cjs.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.min.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.min.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-graph3d.min.js.map": Object {
+      "empty": false,
+    },
+  },
+  "name": "vis-graph3d",
+}
+`;

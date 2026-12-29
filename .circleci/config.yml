@@ -60,7 +60,7 @@ jobs:
       - attach_workspace:
           at: ..
 
-      - run: npm run test
+      - run: npm run test:unit
 
   examples:
     executor: node
