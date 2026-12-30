@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-29T16:48:43.040Z
+ * @date    2026-12-30T01:54:40.608Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -10743,23 +10743,6 @@ function deepExtend(a, b) {
   return a;
 }
 /**
- * Used to extend an array and copy it. This is used to propagate paths recursively.
- * @param arr - First part.
- * @param newValue - The value to be aadded into the array.
- * @returns A new array with all items from arr and newValue (which is last).
- */
-function copyAndExtendArray(arr, newValue) {
-  return [...arr, newValue];
-}
-/**
- * Used to extend an array and copy it. This is used to propagate paths recursively.
- * @param arr - The array to be copied.
- * @returns Shallow copy of arr.
- */
-function copyArray(arr) {
-  return _sliceInstanceProperty(arr).call(arr);
-}
-/**
  * Cancels the event's default action if it is cancelable, without stopping further propagation of the event.
  * @param event - The event whose default action should be prevented.
  */
@@ -10955,7 +10938,7 @@ let Validator$1 = class Validator {
         log('Invalid option detected in "' + option + '".' + " Allowed values are:" + Validator.print(refOptionType) + ' not "' + options[option] + '". ');
         errorFound = true;
       } else if (optionType === "object" && referenceOption !== "__any__") {
-        path = copyAndExtendArray(path, option);
+        path = [...path, option];
         Validator.parse(options[option], referenceOptions[referenceOption], path);
       }
     } else if (refOptionObj["any"] === undefined) {
@@ -11056,7 +11039,7 @@ let Validator$1 = class Validator {
     for (const op in options) {
       let distance;
       if (options[op].__type__ !== undefined && recursive === true) {
-        const result = Validator.findInOptions(option, options[op], copyAndExtendArray(path, op));
+        const result = Validator.findInOptions(option, options[op], [...path, op]);
         if (min > result.distance) {
           closestMatch = result.closestMatch;
           closestMatchPath = result.path;
@@ -11071,7 +11054,7 @@ let Validator$1 = class Validator {
         distance = Validator.levenshteinDistance(option, op);
         if (min > distance) {
           closestMatch = op;
-          closestMatchPath = copyArray(path);
+          closestMatchPath = _sliceInstanceProperty(path).call(path);
           min = distance;
         }
       }
