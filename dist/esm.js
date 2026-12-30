@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-30T01:55:06.980Z
+ * @date    2026-12-30T11:34:10.121Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -9530,63 +9530,6 @@ function requireBind () {
 var bindExports = requireBind();
 var _bindInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(bindExports);
 
-var es_array_reduce = {};
-
-var arrayReduce;
-var hasRequiredArrayReduce;
-
-function requireArrayReduce () {
-	if (hasRequiredArrayReduce) return arrayReduce;
-	hasRequiredArrayReduce = 1;
-	var hasIndex = /*@__PURE__*/ requireArrayHasIndex();
-	var aCallable = /*@__PURE__*/ requireACallable();
-	var toObject = /*@__PURE__*/ requireToObject();
-	var IndexedObject = /*@__PURE__*/ requireIndexedObject();
-	var lengthOfArrayLike = /*@__PURE__*/ requireLengthOfArrayLike();
-
-	var $TypeError = TypeError;
-
-	var REDUCE_EMPTY = 'Reduce of empty array with no initial value';
-
-	// `Array.prototype.{ reduce, reduceRight }` methods implementation
-	var createMethod = function (IS_RIGHT) {
-	  return function (that, callbackfn, argumentsLength, memo) {
-	    var O = toObject(that);
-	    var self = IndexedObject(O);
-	    var length = lengthOfArrayLike(O);
-	    aCallable(callbackfn);
-	    if (length === 0 && argumentsLength < 2) throw new $TypeError(REDUCE_EMPTY);
-	    var index = IS_RIGHT ? length - 1 : 0;
-	    var i = IS_RIGHT ? -1 : 1;
-	    if (argumentsLength < 2) while (true) {
-	      if (hasIndex(self, index)) {
-	        memo = self[index];
-	        index += i;
-	        break;
-	      }
-	      index += i;
-	      if (IS_RIGHT ? index < 0 : length <= index) {
-	        throw new $TypeError(REDUCE_EMPTY);
-	      }
-	    }
-	    for (;IS_RIGHT ? index >= 0 : length > index; index += i) if (hasIndex(self, index)) {
-	      memo = callbackfn(memo, self[index], index, O);
-	    }
-	    return memo;
-	  };
-	};
-
-	arrayReduce = {
-	  // `Array.prototype.reduce` method
-	  // https://tc39.es/ecma262/#sec-array.prototype.reduce
-	  left: createMethod(false),
-	  // `Array.prototype.reduceRight` method
-	  // https://tc39.es/ecma262/#sec-array.prototype.reduceright
-	  right: createMethod(true)
-	};
-	return arrayReduce;
-}
-
 var arrayMethodIsStrict;
 var hasRequiredArrayMethodIsStrict;
 
@@ -9604,101 +9547,6 @@ function requireArrayMethodIsStrict () {
 	};
 	return arrayMethodIsStrict;
 }
-
-var environmentIsNode;
-var hasRequiredEnvironmentIsNode;
-
-function requireEnvironmentIsNode () {
-	if (hasRequiredEnvironmentIsNode) return environmentIsNode;
-	hasRequiredEnvironmentIsNode = 1;
-	var ENVIRONMENT = /*@__PURE__*/ requireEnvironment();
-
-	environmentIsNode = ENVIRONMENT === 'NODE';
-	return environmentIsNode;
-}
-
-var hasRequiredEs_array_reduce;
-
-function requireEs_array_reduce () {
-	if (hasRequiredEs_array_reduce) return es_array_reduce;
-	hasRequiredEs_array_reduce = 1;
-	var $ = /*@__PURE__*/ require_export();
-	var $reduce = /*@__PURE__*/ requireArrayReduce().left;
-	var arrayMethodIsStrict = /*@__PURE__*/ requireArrayMethodIsStrict();
-	var CHROME_VERSION = /*@__PURE__*/ requireEnvironmentV8Version();
-	var IS_NODE = /*@__PURE__*/ requireEnvironmentIsNode();
-
-	// Chrome 80-82 has a critical bug
-	// https://issues.chromium.org/issues/40672866
-	var CHROME_BUG = !IS_NODE && CHROME_VERSION > 79 && CHROME_VERSION < 83;
-	var FORCED = CHROME_BUG || !arrayMethodIsStrict('reduce');
-
-	// `Array.prototype.reduce` method
-	// https://tc39.es/ecma262/#sec-array.prototype.reduce
-	$({ target: 'Array', proto: true, forced: FORCED }, {
-	  reduce: function reduce(callbackfn /* , initialValue */) {
-	    var length = arguments.length;
-	    return $reduce(this, callbackfn, length, length > 1 ? arguments[1] : undefined);
-	  }
-	});
-	return es_array_reduce;
-}
-
-var reduce$3;
-var hasRequiredReduce$3;
-
-function requireReduce$3 () {
-	if (hasRequiredReduce$3) return reduce$3;
-	hasRequiredReduce$3 = 1;
-	requireEs_array_reduce();
-	var getBuiltInPrototypeMethod = /*@__PURE__*/ requireGetBuiltInPrototypeMethod();
-
-	reduce$3 = getBuiltInPrototypeMethod('Array', 'reduce');
-	return reduce$3;
-}
-
-var reduce$2;
-var hasRequiredReduce$2;
-
-function requireReduce$2 () {
-	if (hasRequiredReduce$2) return reduce$2;
-	hasRequiredReduce$2 = 1;
-	var isPrototypeOf = /*@__PURE__*/ requireObjectIsPrototypeOf();
-	var method = /*@__PURE__*/ requireReduce$3();
-
-	var ArrayPrototype = Array.prototype;
-
-	reduce$2 = function (it) {
-	  var own = it.reduce;
-	  return it === ArrayPrototype || (isPrototypeOf(ArrayPrototype, it) && own === ArrayPrototype.reduce) ? method : own;
-	};
-	return reduce$2;
-}
-
-var reduce$1;
-var hasRequiredReduce$1;
-
-function requireReduce$1 () {
-	if (hasRequiredReduce$1) return reduce$1;
-	hasRequiredReduce$1 = 1;
-	var parent = /*@__PURE__*/ requireReduce$2();
-
-	reduce$1 = parent;
-	return reduce$1;
-}
-
-var reduce;
-var hasRequiredReduce;
-
-function requireReduce () {
-	if (hasRequiredReduce) return reduce;
-	hasRequiredReduce = 1;
-	reduce = /*@__PURE__*/ requireReduce$1();
-	return reduce;
-}
-
-var reduceExports = requireReduce();
-var _reduceInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(reduceExports);
 
 var es_array_filter = {};
 
@@ -12417,6 +12265,80 @@ function requireKeys$3 () {
 
 var keysExports$1 = requireKeys$3();
 var _keysInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(keysExports$1);
+
+var es_object_fromEntries = {};
+
+var hasRequiredEs_object_fromEntries;
+
+function requireEs_object_fromEntries () {
+	if (hasRequiredEs_object_fromEntries) return es_object_fromEntries;
+	hasRequiredEs_object_fromEntries = 1;
+	var $ = /*@__PURE__*/ require_export();
+	var iterate = /*@__PURE__*/ requireIterate();
+	var createProperty = /*@__PURE__*/ requireCreateProperty();
+	var checkCorrectnessOfIteration = /*@__PURE__*/ requireCheckCorrectnessOfIteration();
+
+	// V8 and Rhino incorrectly close the iterator on errors from IteratorStepValue.
+	// https://issues.chromium.org/issues/585348296
+	// https://github.com/mozilla/rhino/issues/2627
+	var INCORRECT_ITERATION = !checkCorrectnessOfIteration(function (iterable) {
+	  // eslint-disable-next-line es/no-object-fromentries -- required for testing
+	  Object.fromEntries(iterable);
+	}, true);
+
+	// `Object.fromEntries` method
+	// https://tc39.es/ecma262/#sec-object.fromentries
+	$({ target: 'Object', stat: true, forced: INCORRECT_ITERATION }, {
+	  fromEntries: function fromEntries(iterable) {
+	    var obj = {};
+	    iterate(iterable, function (k, v) {
+	      createProperty(obj, k, v);
+	    }, { AS_ENTRIES: true });
+	    return obj;
+	  }
+	});
+	return es_object_fromEntries;
+}
+
+var fromEntries$2;
+var hasRequiredFromEntries$2;
+
+function requireFromEntries$2 () {
+	if (hasRequiredFromEntries$2) return fromEntries$2;
+	hasRequiredFromEntries$2 = 1;
+	requireEs_array_iterator();
+	requireEs_object_fromEntries();
+	var path = /*@__PURE__*/ requirePath();
+
+	fromEntries$2 = path.Object.fromEntries;
+	return fromEntries$2;
+}
+
+var fromEntries$1;
+var hasRequiredFromEntries$1;
+
+function requireFromEntries$1 () {
+	if (hasRequiredFromEntries$1) return fromEntries$1;
+	hasRequiredFromEntries$1 = 1;
+	var parent = /*@__PURE__*/ requireFromEntries$2();
+	requireWeb_domCollections_iterator();
+
+	fromEntries$1 = parent;
+	return fromEntries$1;
+}
+
+var fromEntries;
+var hasRequiredFromEntries;
+
+function requireFromEntries () {
+	if (hasRequiredFromEntries) return fromEntries;
+	hasRequiredFromEntries = 1;
+	fromEntries = /*@__PURE__*/ requireFromEntries$1();
+	return fromEntries;
+}
+
+var fromEntriesExports = requireFromEntries();
+var _Object$fromEntries = /*@__PURE__*/getDefaultExportFromCjs(fromEntriesExports);
 
 var es_object_keys = {};
 
@@ -17972,7 +17894,7 @@ function _v4(options, buf, offset) {
 }
 
 function ownKeys(e, r) { var t = _Object$keys(e); if (_Object$getOwnPropertySymbols) { var o = _Object$getOwnPropertySymbols(e); r && (o = _filterInstanceProperty(o).call(o, function (r) { return _Object$getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var _context20, _context21; var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? _forEachInstanceProperty(_context20 = ownKeys(Object(t), true)).call(_context20, function (r) { _defineProperty(e, r, t[r]); }) : _Object$getOwnPropertyDescriptors ? _Object$defineProperties(e, _Object$getOwnPropertyDescriptors(t)) : _forEachInstanceProperty(_context21 = ownKeys(Object(t))).call(_context21, function (r) { _Object$defineProperty(e, r, _Object$getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var _context21, _context22; var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? _forEachInstanceProperty(_context21 = ownKeys(Object(t), true)).call(_context21, function (r) { _defineProperty(e, r, t[r]); }) : _Object$getOwnPropertyDescriptors ? _Object$defineProperties(e, _Object$getOwnPropertyDescriptors(t)) : _forEachInstanceProperty(_context22 = ownKeys(Object(t))).call(_context22, function (r) { _Object$defineProperty(e, r, _Object$getOwnPropertyDescriptor(t, r)); }); } return e; }
 
 /**
  * Determine whether a value can be used as an id.
@@ -18866,104 +18788,43 @@ class DataSet extends DataSetPart {
   }
   /** @inheritDoc */
   get(first, second) {
-    // @TODO: Woudn't it be better to split this into multiple methods?
-    // parse the arguments
-    let id = undefined;
-    let ids = undefined;
-    let options = undefined;
-    if (isId(first)) {
-      // get(id [, options])
-      id = first;
+    var _items$;
+    const singleId = isId(first);
+    let ids;
+    let options;
+    if (singleId || _Array$isArray(first)) {
+      ids = singleId ? [first] : first;
       options = second;
-    } else if (_Array$isArray(first)) {
-      // get(ids [, options])
-      ids = first;
-      options = second;
-    } else {
-      // get([, options])
-      options = first;
-    }
-    // determine the return type
-    const returnType = options && options.returnType === "Object" ? "Object" : "Array";
-    // @TODO: WTF is this? Or am I missing something?
-    // var returnType
-    // if (options && options.returnType) {
-    //   var allowedValues = ['Array', 'Object']
-    //   returnType =
-    //     allowedValues.indexOf(options.returnType) == -1
-    //       ? 'Array'
-    //       : options.returnType
-    // } else {
-    //   returnType = 'Array'
-    // }
-    // build options
-    const filter = options && _filterInstanceProperty(options);
-    const items = [];
-    let item = undefined;
-    let itemIds = undefined;
-    let itemId = undefined;
-    // convert items
-    if (id != null) {
-      // return a single item
-      item = this._data.get(id);
-      if (item && filter && !filter(item)) {
-        item = undefined;
-      }
-    } else if (ids != null) {
-      // return a subset of items
-      for (let i = 0, len = ids.length; i < len; i++) {
-        item = this._data.get(ids[i]);
-        if (item != null && (!filter || filter(item))) {
-          items.push(item);
-        }
-      }
     } else {
       var _context10;
-      // return all items
-      itemIds = [..._keysInstanceProperty(_context10 = this._data).call(_context10)];
-      for (let i = 0, len = itemIds.length; i < len; i++) {
-        itemId = itemIds[i];
-        item = this._data.get(itemId);
-        if (item != null && (!filter || filter(item))) {
-          items.push(item);
-        }
+      ids = [..._keysInstanceProperty(_context10 = this._data).call(_context10)];
+      options = first;
+    }
+    const _ref24 = options !== null && options !== void 0 ? options : {},
+      fields = _ref24.fields,
+      filter = _filterInstanceProperty(_ref24),
+      order = _ref24.order,
+      returnType = _ref24.returnType;
+    const items = [];
+    for (let i = 0, len = ids.length; i < len; i++) {
+      const item = this._data.get(ids[i]);
+      if (item != null && (!filter || filter(item))) {
+        items.push(item);
       }
     }
-    // order the results
-    if (options && options.order && id == undefined) {
-      this._sort(items, options.order);
+    if (order && !singleId) {
+      this._sort(items, order);
     }
-    // filter fields of the items
-    if (options && options.fields) {
-      const fields = options.fields;
-      if (id != undefined && item != null) {
-        item = this._filterFields(item, fields);
-      } else {
-        for (let i = 0, len = items.length; i < len; i++) {
-          items[i] = this._filterFields(items[i], fields);
-        }
-      }
+    // Read the original id before fields can omit or rename it.
+    if (returnType === "Object") {
+      return _Object$fromEntries(_mapInstanceProperty(items).call(items, item => [item[this._idProp], this._filterFields(item, fields)]));
     }
-    // return the results
-    if (returnType == "Object") {
-      const result = {};
+    if (fields) {
       for (let i = 0, len = items.length; i < len; i++) {
-        const resultant = items[i];
-        // @TODO: Shoudn't this be this._fieldId?
-        // result[resultant.id] = resultant
-        const id = resultant[this._idProp];
-        result[id] = resultant;
-      }
-      return result;
-    } else {
-      if (id != null) {
-        // a single item
-        return item !== null && item !== void 0 ? item : null;
-      } else {
-        // just return our array
-        return items;
+        items[i] = this._filterFields(items[i], fields);
       }
     }
+    return singleId ? (_items$ = items[0]) !== null && _items$ !== void 0 ? _items$ : null : items;
   }
   /** @inheritDoc */
   getIds(options) {
@@ -19030,69 +18891,65 @@ class DataSet extends DataSetPart {
   }
   /** @inheritDoc */
   forEach(callback, options) {
-    const filter = options && _filterInstanceProperty(options);
-    const data = this._data;
-    const itemIds = [..._keysInstanceProperty(data).call(data)];
-    if (options && options.order) {
-      // execute forEach on ordered list
-      const items = this.get(options);
+    const _ref25 = options !== null && options !== void 0 ? options : {},
+      fields = _ref25.fields,
+      filter = _filterInstanceProperty(_ref25),
+      order = _ref25.order;
+    if (order) {
+      // Sort full items so the callback still receives the original id.
+      const items = this.get({
+        filter,
+        order
+      });
       for (let i = 0, len = items.length; i < len; i++) {
         const item = items[i];
-        const id = item[this._idProp];
-        callback(item, id);
+        callback(this._filterFields(item, fields), item[this._idProp]);
       }
     } else {
-      // unordered
+      var _context11;
+      const itemIds = [..._keysInstanceProperty(_context11 = this._data).call(_context11)];
       for (let i = 0, len = itemIds.length; i < len; i++) {
         const id = itemIds[i];
         const item = this._data.get(id);
         if (item != null && (!filter || filter(item))) {
-          callback(item, id);
+          callback(this._filterFields(item, fields), id);
         }
       }
     }
   }
   /** @inheritDoc */
   map(callback, options) {
-    const filter = options && _filterInstanceProperty(options);
+    var _context12;
+    const _ref26 = options !== null && options !== void 0 ? options : {},
+      fields = _ref26.fields,
+      filter = _filterInstanceProperty(_ref26),
+      order = _ref26.order;
     const mappedItems = [];
-    const data = this._data;
-    const itemIds = [..._keysInstanceProperty(data).call(data)];
-    // convert and filter items
-    for (let i = 0, len = itemIds.length; i < len; i++) {
-      const id = itemIds[i];
-      const item = this._data.get(id);
-      if (item != null && (!filter || filter(item))) {
-        mappedItems.push(callback(item, id));
-      }
-    }
-    // order items
-    if (options && options.order) {
-      this._sort(mappedItems, options.order);
+    _forEachInstanceProperty(_context12 = this).call(_context12, (item, id) => {
+      mappedItems.push(callback(item, id));
+    }, {
+      fields,
+      filter
+    });
+    // Sort after mapping because order applies to the callback results.
+    if (order) {
+      this._sort(mappedItems, order);
     }
     return mappedItems;
   }
   /**
    * Filter the fields of an item.
    * @param item - The item whose fields should be filtered.
-   * @param fields - The names of the fields that will be kept.
-   * @typeParam K - Field name type.
-   * @returns The item without any additional fields.
+   * @param fields - Field names to keep or a mapping from source to output names.
+   * @returns The item with only the requested fields.
    */
   _filterFields(item, fields) {
-    var _context11;
-    if (!item) {
-      // item is null
+    if (item == null || !fields) {
       return item;
     }
-    return _reduceInstanceProperty(_context11 = _Array$isArray(fields) ?
-    // Use the supplied array
-    fields :
-    // Use the keys of the supplied object
-    _Object$keys(fields)).call(_context11, (filteredItem, field) => {
-      filteredItem[field] = item[field];
-      return filteredItem;
-    }, {});
+    const isArray = _Array$isArray(fields);
+    const names = isArray ? fields : _Object$keys(fields);
+    return _Object$fromEntries(_mapInstanceProperty(names).call(names, name => [isArray ? name : fields[name], item[name]]));
   }
   /**
    * Sort the provided array with items.
@@ -19199,8 +19056,8 @@ class DataSet extends DataSetPart {
    * @returns removedIds - The ids of all removed items.
    */
   clear(senderId) {
-    var _context12;
-    const ids = [..._keysInstanceProperty(_context12 = this._data).call(_context12)];
+    var _context13;
+    const ids = [..._keysInstanceProperty(_context13 = this._data).call(_context13)];
     const items = [];
     for (let i = 0, len = ids.length; i < len; i++) {
       items.push(this._data.get(ids[i]));
@@ -19221,8 +19078,8 @@ class DataSet extends DataSetPart {
   max(field) {
     let max = null;
     let maxField = null;
-    for (const item of _valuesInstanceProperty(_context13 = this._data).call(_context13)) {
-      var _context13;
+    for (const item of _valuesInstanceProperty(_context14 = this._data).call(_context14)) {
+      var _context14;
       const itemField = item[field];
       if (typeof itemField === "number" && (maxField == null || itemField > maxField)) {
         max = item;
@@ -19239,8 +19096,8 @@ class DataSet extends DataSetPart {
   min(field) {
     let min = null;
     let minField = null;
-    for (const item of _valuesInstanceProperty(_context14 = this._data).call(_context14)) {
-      var _context14;
+    for (const item of _valuesInstanceProperty(_context15 = this._data).call(_context15)) {
+      var _context15;
       const itemField = item[field];
       if (typeof itemField === "number" && (minField == null || itemField < minField)) {
         min = item;
@@ -19328,9 +19185,9 @@ class DataSet extends DataSetPart {
         }
       });
     } else {
-      var _context15;
+      var _context16;
       return new DataStream({
-        [_Symbol$iterator]: _bindInstanceProperty(_context15 = _entriesInstanceProperty(this._data)).call(_context15, this._data)
+        [_Symbol$iterator]: _bindInstanceProperty(_context16 = _entriesInstanceProperty(this._data)).call(_context16, this._data)
       });
     }
   }
@@ -19391,7 +19248,7 @@ class DataView extends DataSetPart {
    * @param options - Options to configure this data view.
    */
   constructor(data, options) {
-    var _context16;
+    var _context17;
     super();
     /** @inheritDoc */
     _defineProperty(this, "length", 0);
@@ -19402,7 +19259,7 @@ class DataView extends DataSetPart {
     // ids of the items currently in memory (just contains a boolean true)
     _defineProperty(this, "_options", void 0);
     this._options = options || {};
-    this._listener = _bindInstanceProperty(_context16 = this._onEvent).call(_context16, this);
+    this._listener = _bindInstanceProperty(_context17 = this._onEvent).call(_context17, this);
     this.setData(data);
   }
   // TODO: implement a function .config() to dynamically update things like configured filter
@@ -19566,7 +19423,7 @@ class DataView extends DataSetPart {
   /** @inheritDoc */
   forEach(callback, options) {
     if (this._data) {
-      var _context17;
+      var _context18, _options$fields;
       const defaultFilter = _filterInstanceProperty(this._options);
       const optionsFilter = options && _filterInstanceProperty(options);
       let filter;
@@ -19581,7 +19438,8 @@ class DataView extends DataSetPart {
       } else {
         filter = defaultFilter;
       }
-      _forEachInstanceProperty(_context17 = this._data).call(_context17, callback, {
+      _forEachInstanceProperty(_context18 = this._data).call(_context18, callback, {
+        fields: (_options$fields = options === null || options === void 0 ? void 0 : options.fields) !== null && _options$fields !== void 0 ? _options$fields : this._options.fields,
         filter: filter,
         order: options && options.order
       });
@@ -19590,7 +19448,7 @@ class DataView extends DataSetPart {
   /** @inheritDoc */
   map(callback, options) {
     if (this._data) {
-      var _context18;
+      var _context19, _options$fields2;
       const defaultFilter = _filterInstanceProperty(this._options);
       const optionsFilter = options && _filterInstanceProperty(options);
       let filter;
@@ -19605,7 +19463,8 @@ class DataView extends DataSetPart {
       } else {
         filter = defaultFilter;
       }
-      return _mapInstanceProperty(_context18 = this._data).call(_context18, callback, {
+      return _mapInstanceProperty(_context19 = this._data).call(_context19, callback, {
+        fields: (_options$fields2 = options === null || options === void 0 ? void 0 : options.fields) !== null && _options$fields2 !== void 0 ? _options$fields2 : this._options.fields,
         filter: filter,
         order: options && options.order
       });
@@ -19619,9 +19478,9 @@ class DataView extends DataSetPart {
   }
   /** @inheritDoc */
   stream(ids) {
-    var _context19;
+    var _context20;
     return this._data.stream(ids || {
-      [_Symbol$iterator]: _bindInstanceProperty(_context19 = _keysInstanceProperty(this._ids)).call(_context19, this._ids)
+      [_Symbol$iterator]: _bindInstanceProperty(_context20 = _keysInstanceProperty(this._ids)).call(_context20, this._ids)
     });
   }
   /**
