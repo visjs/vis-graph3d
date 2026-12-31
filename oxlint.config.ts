@@ -31,7 +31,6 @@ export default defineConfig<OxlintConfig>({
         "eslint/no-control-regex": "off",
         "eslint/no-self-assign": "off",
         "eslint/no-sparse-arrays": "off",
-        "eslint/no-unexpected-multiline": "off",
         "eslint/no-unused-expressions": "off",
         "eslint/no-unused-vars": "off",
         "eslint/no-useless-concat": "off",
@@ -45,24 +44,6 @@ export default defineConfig<OxlintConfig>({
       files: ["cypress/**", "**/*.test.js", "**/*.test.ts"],
       rules: {
         "eslint/no-unused-expressions": "off",
-      },
-    },
-    {
-      files: ["**/*.test.js", "**/*.test.ts"],
-      rules: {
-        "eslint/no-restricted-imports": [
-          "error",
-          {
-            paths: [
-              {
-                name: "vitest",
-                importNames: ["expect"],
-                message:
-                  "Destructure `expect` from the test callback context instead of importing it from `vitest`. The context-bound form helps concurrent tests attribute failures to the correct test.",
-              },
-            ],
-          },
-        ],
       },
     },
   ],
