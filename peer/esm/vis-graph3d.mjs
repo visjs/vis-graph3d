@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2027-01-02T14:08:15.740Z
+ * @date    2027-01-02T16:25:12.284Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -4756,232 +4756,6 @@ function requireIsNan () {
 var isNanExports = requireIsNan();
 var _Number$isNaN = /*@__PURE__*/getDefaultExportFromCjs(isNanExports);
 
-var es_array_concat = {};
-
-var doesNotExceedSafeInteger;
-var hasRequiredDoesNotExceedSafeInteger;
-
-function requireDoesNotExceedSafeInteger () {
-	if (hasRequiredDoesNotExceedSafeInteger) return doesNotExceedSafeInteger;
-	hasRequiredDoesNotExceedSafeInteger = 1;
-	var $TypeError = TypeError;
-	var MAX_SAFE_INTEGER = 0x1FFFFFFFFFFFFF; // 2 ** 53 - 1 == 9007199254740991
-
-	doesNotExceedSafeInteger = function (it) {
-	  if (it > MAX_SAFE_INTEGER) throw new $TypeError('Maximum allowed index exceeded');
-	  return it;
-	};
-	return doesNotExceedSafeInteger;
-}
-
-var arraySetLength;
-var hasRequiredArraySetLength;
-
-function requireArraySetLength () {
-	if (hasRequiredArraySetLength) return arraySetLength;
-	hasRequiredArraySetLength = 1;
-	var DESCRIPTORS = /*@__PURE__*/ requireDescriptors();
-	var isArray = /*@__PURE__*/ requireIsArray$3();
-
-	var $TypeError = TypeError;
-	// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
-	var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-
-	// Safari < 13 does not throw an error in this case
-	var SILENT_ON_NON_WRITABLE_LENGTH_SET = DESCRIPTORS && !function () {
-	  // makes no sense without proper strict mode support
-	  if (this !== undefined) return true;
-	  try {
-	    // eslint-disable-next-line es/no-object-defineproperty -- safe
-	    Object.defineProperty([], 'length', { writable: false }).length = 1;
-	  } catch (error) {
-	    return error instanceof TypeError;
-	  }
-	}();
-
-	arraySetLength = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
-	  if (isArray(O) && !getOwnPropertyDescriptor(O, 'length').writable) {
-	    throw new $TypeError('Cannot set read only .length');
-	  } return O.length = length;
-	} : function (O, length) {
-	  return O.length = length;
-	};
-	return arraySetLength;
-}
-
-var arrayMethodSetsPositiveLength;
-var hasRequiredArrayMethodSetsPositiveLength;
-
-function requireArrayMethodSetsPositiveLength () {
-	if (hasRequiredArrayMethodSetsPositiveLength) return arrayMethodSetsPositiveLength;
-	hasRequiredArrayMethodSetsPositiveLength = 1;
-	var apply = /*@__PURE__*/ requireFunctionApply();
-	var setPrototypeOf = /*@__PURE__*/ requireObjectSetPrototypeOf();
-	var wellKnownSymbol = /*@__PURE__*/ requireWellKnownSymbol();
-
-	var SPECIES = wellKnownSymbol('species');
-
-	// whether a native array method gives the species constructor a count and its result a `length` that are +0 or
-	// positive, not -0 and not skipped. The receiver has an element: some V8 versions keep -0 only while elements follow
-	// the start. It gets `constructor` through its prototype when possible: an own one would reset the V8 species
-	// protector, while IE <= 10 has no `setPrototypeOf`.
-	arrayMethodSetsPositiveLength = function (method, args) {
-	  var count;
-	  var Constructor = function () { /* empty */ };
-	  Constructor[SPECIES] = function (length) {
-	    count = length;
-	    return {};
-	  };
-	  var array = [1];
-	  if (setPrototypeOf) setPrototypeOf(array, { constructor: Constructor });
-	  else array.constructor = Constructor;
-	  var result = apply(method, array, args);
-	  return 1 / count > 0 && 1 / result.length > 0;
-	};
-	return arrayMethodSetsPositiveLength;
-}
-
-var hasRequiredEs_array_concat;
-
-function requireEs_array_concat () {
-	if (hasRequiredEs_array_concat) return es_array_concat;
-	hasRequiredEs_array_concat = 1;
-	var $ = /*@__PURE__*/ require_export();
-	var apply = /*@__PURE__*/ requireFunctionApply();
-	var hasIndex = /*@__PURE__*/ requireArrayHasIndex();
-	var fails = /*@__PURE__*/ requireFails();
-	var hasOwn = /*@__PURE__*/ requireHasOwnProperty();
-	var isArray = /*@__PURE__*/ requireIsArray$3();
-	var isObject = /*@__PURE__*/ requireIsObject();
-	var toObject = /*@__PURE__*/ requireToObject();
-	var lengthOfArrayLike = /*@__PURE__*/ requireLengthOfArrayLike();
-	var getPrototypeOf = /*@__PURE__*/ requireObjectGetPrototypeOf();
-	var doesNotExceedSafeInteger = /*@__PURE__*/ requireDoesNotExceedSafeInteger();
-	var createProperty = /*@__PURE__*/ requireCreateProperty();
-	var setArrayLength = /*@__PURE__*/ requireArraySetLength();
-	var arraySpeciesCreate = /*@__PURE__*/ requireArraySpeciesCreate();
-	var arrayMethodHasSpeciesSupport = /*@__PURE__*/ requireArrayMethodHasSpeciesSupport();
-	var arrayMethodSetsPositiveLength = /*@__PURE__*/ requireArrayMethodSetsPositiveLength();
-	var wellKnownSymbol = /*@__PURE__*/ requireWellKnownSymbol();
-	var IS_CLOUDFLARE_OR_GAS = /*@__PURE__*/ requireEnvironmentIsCloudflareOrGas();
-	var V8_VERSION = /*@__PURE__*/ requireEnvironmentV8Version();
-
-	var IS_CONCAT_SPREADABLE = wellKnownSymbol('isConcatSpreadable');
-	var ArrayPrototype = Array.prototype;
-	var nativeConcat = ArrayPrototype.concat;
-
-	// We can't use this feature detection in V8 since it causes
-	// deoptimization and serious performance degradation
-	// https://github.com/zloirock/core-js/issues/679
-	var IS_CONCAT_SPREADABLE_SUPPORT = (V8_VERSION ? V8_VERSION >= 51 : IS_CLOUDFLARE_OR_GAS) || !fails(function () {
-	  var array = [];
-	  array[IS_CONCAT_SPREADABLE] = false;
-	  return array.concat()[0] !== array;
-	});
-
-	var isConcatSpreadable = function (O) {
-	  if (!isObject(O)) return false;
-	  var spreadable = O[IS_CONCAT_SPREADABLE];
-	  return spreadable !== undefined ? !!spreadable : isArray(O);
-	};
-
-	var FORCED = !IS_CONCAT_SPREADABLE_SUPPORT || !arrayMethodHasSpeciesSupport('concat');
-
-	// V8 5.1 - 6.1 skip writing the `length` of a result made by a species other than `Array`, so an array subclass loses
-	// trailing holes
-	// https://github.com/v8/v8/commit/fafc3d5e6a4f950cb9bc5005cd76be3050255fa6
-	var SKIPS_SPECIES_LENGTH = !FORCED && !arrayMethodSetsPositiveLength(nativeConcat, []);
-
-	// `Array.prototype.concat` method
-	// https://tc39.es/ecma262/#sec-array.prototype.concat
-	// with adding support of @@isConcatSpreadable and @@species
-	$({ target: 'Array', proto: true, arity: 1, forced: FORCED || SKIPS_SPECIES_LENGTH }, {
-	  // eslint-disable-next-line no-unused-vars -- required for `.length`
-	  concat: function concat(arg) {
-	    // only an array with another prototype or an own `constructor` gets another species, unless `Array.prototype` or
-	    // `Array` is changed; the check calls no `constructor` getter, a proxy sees its traps
-	    if (SKIPS_SPECIES_LENGTH && !(isArray(this) && (getPrototypeOf(this) !== ArrayPrototype || hasOwn(this, 'constructor')))) {
-	      return apply(nativeConcat, this, arguments);
-	    }
-	    var O = toObject(this);
-	    var A = arraySpeciesCreate(O, 0);
-	    var n = 0;
-	    var i, k, length, len, E;
-	    for (i = -1, length = arguments.length; i < length; i++) {
-	      E = i === -1 ? O : arguments[i];
-	      if (isConcatSpreadable(E)) {
-	        len = lengthOfArrayLike(E);
-	        doesNotExceedSafeInteger(n + len);
-	        for (k = 0; k < len; k++, n++) if (hasIndex(E, k)) createProperty(A, n, E[k]);
-	      } else {
-	        doesNotExceedSafeInteger(n + 1);
-	        createProperty(A, n++, E);
-	      }
-	    }
-	    setArrayLength(A, n);
-	    return A;
-	  }
-	});
-	return es_array_concat;
-}
-
-var concat$3;
-var hasRequiredConcat$3;
-
-function requireConcat$3 () {
-	if (hasRequiredConcat$3) return concat$3;
-	hasRequiredConcat$3 = 1;
-	requireEs_array_concat();
-	requireEs_array_species();
-	var getBuiltInPrototypeMethod = /*@__PURE__*/ requireGetBuiltInPrototypeMethod();
-
-	concat$3 = getBuiltInPrototypeMethod('Array', 'concat');
-	return concat$3;
-}
-
-var concat$2;
-var hasRequiredConcat$2;
-
-function requireConcat$2 () {
-	if (hasRequiredConcat$2) return concat$2;
-	hasRequiredConcat$2 = 1;
-	var isPrototypeOf = /*@__PURE__*/ requireObjectIsPrototypeOf();
-	var method = /*@__PURE__*/ requireConcat$3();
-
-	var ArrayPrototype = Array.prototype;
-
-	concat$2 = function (it) {
-	  var own = it.concat;
-	  return it === ArrayPrototype || (isPrototypeOf(ArrayPrototype, it) && own === ArrayPrototype.concat) ? method : own;
-	};
-	return concat$2;
-}
-
-var concat$1;
-var hasRequiredConcat$1;
-
-function requireConcat$1 () {
-	if (hasRequiredConcat$1) return concat$1;
-	hasRequiredConcat$1 = 1;
-	var parent = /*@__PURE__*/ requireConcat$2();
-
-	concat$1 = parent;
-	return concat$1;
-}
-
-var concat;
-var hasRequiredConcat;
-
-function requireConcat () {
-	if (hasRequiredConcat) return concat;
-	hasRequiredConcat = 1;
-	concat = /*@__PURE__*/ requireConcat$1();
-	return concat;
-}
-
-var concatExports = requireConcat();
-var _concatInstanceProperty = /*@__PURE__*/getDefaultExportFromCjs(concatExports);
-
 var es_object_assign = {};
 
 var ieNullPrototypeBug;
@@ -5272,6 +5046,175 @@ function requireComponentEmitter () {
 
 var componentEmitterExports = /*@__PURE__*/ requireComponentEmitter();
 var Emitter = /*@__PURE__*/getDefaultExportFromCjs(componentEmitterExports);
+
+var es_array_concat = {};
+
+var doesNotExceedSafeInteger;
+var hasRequiredDoesNotExceedSafeInteger;
+
+function requireDoesNotExceedSafeInteger () {
+	if (hasRequiredDoesNotExceedSafeInteger) return doesNotExceedSafeInteger;
+	hasRequiredDoesNotExceedSafeInteger = 1;
+	var $TypeError = TypeError;
+	var MAX_SAFE_INTEGER = 0x1FFFFFFFFFFFFF; // 2 ** 53 - 1 == 9007199254740991
+
+	doesNotExceedSafeInteger = function (it) {
+	  if (it > MAX_SAFE_INTEGER) throw new $TypeError('Maximum allowed index exceeded');
+	  return it;
+	};
+	return doesNotExceedSafeInteger;
+}
+
+var arraySetLength;
+var hasRequiredArraySetLength;
+
+function requireArraySetLength () {
+	if (hasRequiredArraySetLength) return arraySetLength;
+	hasRequiredArraySetLength = 1;
+	var DESCRIPTORS = /*@__PURE__*/ requireDescriptors();
+	var isArray = /*@__PURE__*/ requireIsArray$3();
+
+	var $TypeError = TypeError;
+	// eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
+	var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+
+	// Safari < 13 does not throw an error in this case
+	var SILENT_ON_NON_WRITABLE_LENGTH_SET = DESCRIPTORS && !function () {
+	  // makes no sense without proper strict mode support
+	  if (this !== undefined) return true;
+	  try {
+	    // eslint-disable-next-line es/no-object-defineproperty -- safe
+	    Object.defineProperty([], 'length', { writable: false }).length = 1;
+	  } catch (error) {
+	    return error instanceof TypeError;
+	  }
+	}();
+
+	arraySetLength = SILENT_ON_NON_WRITABLE_LENGTH_SET ? function (O, length) {
+	  if (isArray(O) && !getOwnPropertyDescriptor(O, 'length').writable) {
+	    throw new $TypeError('Cannot set read only .length');
+	  } return O.length = length;
+	} : function (O, length) {
+	  return O.length = length;
+	};
+	return arraySetLength;
+}
+
+var arrayMethodSetsPositiveLength;
+var hasRequiredArrayMethodSetsPositiveLength;
+
+function requireArrayMethodSetsPositiveLength () {
+	if (hasRequiredArrayMethodSetsPositiveLength) return arrayMethodSetsPositiveLength;
+	hasRequiredArrayMethodSetsPositiveLength = 1;
+	var apply = /*@__PURE__*/ requireFunctionApply();
+	var setPrototypeOf = /*@__PURE__*/ requireObjectSetPrototypeOf();
+	var wellKnownSymbol = /*@__PURE__*/ requireWellKnownSymbol();
+
+	var SPECIES = wellKnownSymbol('species');
+
+	// whether a native array method gives the species constructor a count and its result a `length` that are +0 or
+	// positive, not -0 and not skipped. The receiver has an element: some V8 versions keep -0 only while elements follow
+	// the start. It gets `constructor` through its prototype when possible: an own one would reset the V8 species
+	// protector, while IE <= 10 has no `setPrototypeOf`.
+	arrayMethodSetsPositiveLength = function (method, args) {
+	  var count;
+	  var Constructor = function () { /* empty */ };
+	  Constructor[SPECIES] = function (length) {
+	    count = length;
+	    return {};
+	  };
+	  var array = [1];
+	  if (setPrototypeOf) setPrototypeOf(array, { constructor: Constructor });
+	  else array.constructor = Constructor;
+	  var result = apply(method, array, args);
+	  return 1 / count > 0 && 1 / result.length > 0;
+	};
+	return arrayMethodSetsPositiveLength;
+}
+
+var hasRequiredEs_array_concat;
+
+function requireEs_array_concat () {
+	if (hasRequiredEs_array_concat) return es_array_concat;
+	hasRequiredEs_array_concat = 1;
+	var $ = /*@__PURE__*/ require_export();
+	var apply = /*@__PURE__*/ requireFunctionApply();
+	var hasIndex = /*@__PURE__*/ requireArrayHasIndex();
+	var fails = /*@__PURE__*/ requireFails();
+	var hasOwn = /*@__PURE__*/ requireHasOwnProperty();
+	var isArray = /*@__PURE__*/ requireIsArray$3();
+	var isObject = /*@__PURE__*/ requireIsObject();
+	var toObject = /*@__PURE__*/ requireToObject();
+	var lengthOfArrayLike = /*@__PURE__*/ requireLengthOfArrayLike();
+	var getPrototypeOf = /*@__PURE__*/ requireObjectGetPrototypeOf();
+	var doesNotExceedSafeInteger = /*@__PURE__*/ requireDoesNotExceedSafeInteger();
+	var createProperty = /*@__PURE__*/ requireCreateProperty();
+	var setArrayLength = /*@__PURE__*/ requireArraySetLength();
+	var arraySpeciesCreate = /*@__PURE__*/ requireArraySpeciesCreate();
+	var arrayMethodHasSpeciesSupport = /*@__PURE__*/ requireArrayMethodHasSpeciesSupport();
+	var arrayMethodSetsPositiveLength = /*@__PURE__*/ requireArrayMethodSetsPositiveLength();
+	var wellKnownSymbol = /*@__PURE__*/ requireWellKnownSymbol();
+	var IS_CLOUDFLARE_OR_GAS = /*@__PURE__*/ requireEnvironmentIsCloudflareOrGas();
+	var V8_VERSION = /*@__PURE__*/ requireEnvironmentV8Version();
+
+	var IS_CONCAT_SPREADABLE = wellKnownSymbol('isConcatSpreadable');
+	var ArrayPrototype = Array.prototype;
+	var nativeConcat = ArrayPrototype.concat;
+
+	// We can't use this feature detection in V8 since it causes
+	// deoptimization and serious performance degradation
+	// https://github.com/zloirock/core-js/issues/679
+	var IS_CONCAT_SPREADABLE_SUPPORT = (V8_VERSION ? V8_VERSION >= 51 : IS_CLOUDFLARE_OR_GAS) || !fails(function () {
+	  var array = [];
+	  array[IS_CONCAT_SPREADABLE] = false;
+	  return array.concat()[0] !== array;
+	});
+
+	var isConcatSpreadable = function (O) {
+	  if (!isObject(O)) return false;
+	  var spreadable = O[IS_CONCAT_SPREADABLE];
+	  return spreadable !== undefined ? !!spreadable : isArray(O);
+	};
+
+	var FORCED = !IS_CONCAT_SPREADABLE_SUPPORT || !arrayMethodHasSpeciesSupport('concat');
+
+	// V8 5.1 - 6.1 skip writing the `length` of a result made by a species other than `Array`, so an array subclass loses
+	// trailing holes
+	// https://github.com/v8/v8/commit/fafc3d5e6a4f950cb9bc5005cd76be3050255fa6
+	var SKIPS_SPECIES_LENGTH = !FORCED && !arrayMethodSetsPositiveLength(nativeConcat, []);
+
+	// `Array.prototype.concat` method
+	// https://tc39.es/ecma262/#sec-array.prototype.concat
+	// with adding support of @@isConcatSpreadable and @@species
+	$({ target: 'Array', proto: true, arity: 1, forced: FORCED || SKIPS_SPECIES_LENGTH }, {
+	  // eslint-disable-next-line no-unused-vars -- required for `.length`
+	  concat: function concat(arg) {
+	    // only an array with another prototype or an own `constructor` gets another species, unless `Array.prototype` or
+	    // `Array` is changed; the check calls no `constructor` getter, a proxy sees its traps
+	    if (SKIPS_SPECIES_LENGTH && !(isArray(this) && (getPrototypeOf(this) !== ArrayPrototype || hasOwn(this, 'constructor')))) {
+	      return apply(nativeConcat, this, arguments);
+	    }
+	    var O = toObject(this);
+	    var A = arraySpeciesCreate(O, 0);
+	    var n = 0;
+	    var i, k, length, len, E;
+	    for (i = -1, length = arguments.length; i < length; i++) {
+	      E = i === -1 ? O : arguments[i];
+	      if (isConcatSpreadable(E)) {
+	        len = lengthOfArrayLike(E);
+	        doesNotExceedSafeInteger(n + len);
+	        for (k = 0; k < len; k++, n++) if (hasIndex(E, k)) createProperty(A, n, E[k]);
+	      } else {
+	        doesNotExceedSafeInteger(n + 1);
+	        createProperty(A, n++, E);
+	      }
+	    }
+	    setArrayLength(A, n);
+	    return A;
+	  }
+	});
+	return es_array_concat;
+}
 
 var es_symbol = {};
 
@@ -6421,6 +6364,19 @@ function requireSymbol$1 () {
 	return symbol$1;
 }
 
+var symbol;
+var hasRequiredSymbol;
+
+function requireSymbol () {
+	if (hasRequiredSymbol) return symbol;
+	hasRequiredSymbol = 1;
+	symbol = /*@__PURE__*/ requireSymbol$1();
+	return symbol;
+}
+
+var symbolExports = requireSymbol();
+var _Symbol = /*@__PURE__*/getDefaultExportFromCjs(symbolExports);
+
 var es_array_slice = {};
 
 var mayTruncateToNegativeZero;
@@ -6610,19 +6566,6 @@ function requireSlice$1 () {
 	slice$1 = parent;
 	return slice$1;
 }
-
-var symbol;
-var hasRequiredSymbol;
-
-function requireSymbol () {
-	if (hasRequiredSymbol) return symbol;
-	hasRequiredSymbol = 1;
-	symbol = /*@__PURE__*/ requireSymbol$1();
-	return symbol;
-}
-
-var symbolExports = requireSymbol();
-var _Symbol = /*@__PURE__*/getDefaultExportFromCjs(symbolExports);
 
 var slice;
 var hasRequiredSlice;
@@ -11750,7 +11693,7 @@ function parseColorArray(colormap) {
   }
   return _mapInstanceProperty(colormap).call(colormap, function (colorCode) {
     if (!isValidHex(colorCode)) {
-      throw new Error("Invalid hex color code supplied to colormap.");
+      throw new Error(`Invalid hex color code supplied to colormap.`);
     }
     return hexToRGB(colorCode);
   });
@@ -14513,24 +14456,24 @@ Graph3d.prototype._colormap = function (x) {
     g = min.g + innerRatio * (max.g - min.g);
     b = min.b + innerRatio * (max.b - min.b);
   } else if (typeof colormap === "function") {
-    var _colormap = colormap(x);
-    r = _colormap.r;
-    g = _colormap.g;
-    b = _colormap.b;
-    a = _colormap.a;
+    ({
+      r,
+      g,
+      b,
+      a
+    } = colormap(x));
   } else {
     const hue = (1 - x) * 240;
-    var _util$HSVToRGB = HSVToRGB(hue / 360, 1, 1);
-    r = _util$HSVToRGB.r;
-    g = _util$HSVToRGB.g;
-    b = _util$HSVToRGB.b;
+    ({
+      r,
+      g,
+      b
+    } = HSVToRGB(hue / 360, 1, 1));
   }
   if (typeof a === "number" && !_Number$isNaN(a)) {
-    var _context, _context2, _context3;
-    return _concatInstanceProperty(_context = _concatInstanceProperty(_context2 = _concatInstanceProperty(_context3 = "RGBA(".concat(Math.round(r * v), ", ")).call(_context3, Math.round(g * v), ", ")).call(_context2, Math.round(b * v), ", ")).call(_context, a, ")");
+    return `RGBA(${Math.round(r * v)}, ${Math.round(g * v)}, ${Math.round(b * v)}, ${a})`;
   } else {
-    var _context4, _context5;
-    return _concatInstanceProperty(_context4 = _concatInstanceProperty(_context5 = "RGB(".concat(Math.round(r * v), ", ")).call(_context5, Math.round(g * v), ", ")).call(_context4, Math.round(b * v), ")");
+    return `RGB(${Math.round(r * v)}, ${Math.round(g * v)}, ${Math.round(b * v)})`;
   }
 };
 
