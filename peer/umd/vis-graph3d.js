@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-31T17:53:42.522Z
+ * @date    2027-01-02T14:08:15.740Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -13182,6 +13182,7 @@
 	  if (!(this instanceof Graph3d)) {
 	    throw new SyntaxError("Constructor must be called with the new operator");
 	  }
+	  Emitter(this);
 
 	  // create variables and set default values
 	  this.containerElement = container;
@@ -13206,9 +13207,6 @@
 	  // apply data
 	  this.setData(data);
 	}
-
-	// Extend Graph3d with an Emitter mixin
-	Emitter(Graph3d.prototype);
 
 	/**
 	 * Calculate the scaling values, dependent on the range in x, y, and z direction

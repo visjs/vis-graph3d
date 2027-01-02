@@ -5,7 +5,7 @@
  * Create interactive, animated 3d graphs. Surfaces, lines, dots and block styling out of the box.
  *
  * @version 0.0.0-no-version
- * @date    2026-12-31T17:53:42.522Z
+ * @date    2027-01-02T14:08:15.740Z
  *
  * @copyright (c) 2011-2017 Almende B.V, http://almende.com
  * @copyright (c) 2017-2019 visjs contributors, https://github.com/visjs
@@ -16673,14 +16673,13 @@
 	      filter: _filterInstanceProperty(this._options)
 	    });
 	    const oldIds = [...this._ids];
-	    const newIds = {};
+	    const newIds = new _Set(ids);
 	    const addedIds = [];
 	    const removedIds = [];
 	    const removedItems = [];
 	    // check for additions
 	    for (let i = 0, len = ids.length; i < len; i++) {
 	      const id = ids[i];
-	      newIds[id] = true;
 	      if (!this._ids.has(id)) {
 	        addedIds.push(id);
 	        this._ids.add(id);
@@ -16696,7 +16695,7 @@
 	        // Is it really impossible or could it eventually happen?
 	        // How to handle it if it does? The types guarantee non-nullable items.
 	        console.error("If you see this, report it please.");
-	      } else if (!newIds[id]) {
+	      } else if (!newIds.has(id)) {
 	        removedIds.push(id);
 	        removedItems.push(item);
 	        this._ids.delete(id);
@@ -19315,6 +19314,7 @@
 	  if (!(this instanceof Graph3d)) {
 	    throw new SyntaxError("Constructor must be called with the new operator");
 	  }
+	  Emitter(this);
 
 	  // create variables and set default values
 	  this.containerElement = container;
@@ -19339,9 +19339,6 @@
 	  // apply data
 	  this.setData(data);
 	}
-
-	// Extend Graph3d with an Emitter mixin
-	Emitter(Graph3d.prototype);
 
 	/**
 	 * Calculate the scaling values, dependent on the range in x, y, and z direction
